@@ -48,59 +48,19 @@
           </q-item-section>
         </q-item>
         <!--END DATA PANELS SELECT-->
-        <!--START CENTRAL LINK (MOBILE ONLY)-->
-        <q-item
-          v-if="unmanicSession && unmanicSession.level > 1 && unmanicSession.level !== 9"
-          clickable
-          tag="a"
-          href="https://central.unmanic.app/"
-          target="_blank"
-          rel="noopener"
-          v-ripple>
-          <q-item-section avatar>
-            <q-icon name="launch"/>
-          </q-item-section>
-          <q-item-section>
-            {{ $t('components.sharedLinkDropdown.centralLink') }}
-          </q-item-section>
-        </q-item>
-        <!--END CENTRAL LINK (MOBILE ONLY)-->
+
+        <!-- Local fork: Unmanic Central link removed.
+             central.unmanic.app aggregates linked installations,
+             supporter status, etc. via api.unmanic.app — all of which
+             this fork stubs to no-ops. The page would be blank/dead. -->
+
+        <!-- Local fork: account login / logout items removed.
+             Session level is pinned to LOCAL_SESSION_LEVEL=7 by
+             register_unmanic; the device-flow OAuth and remote logout
+             endpoints are stubbed to no-ops. There is no account to log
+             into. -->
 
         <q-separator spaced/>
-
-
-        <q-item-label header>{{ $t('navigation.account') }}:</q-item-label>
-        <!--START LOGOUT-->
-        <q-item
-          v-if="unmanicSession && unmanicSession.level && unmanicSession.level > 0 && unmanicSession.level !== 9"
-          clickable
-          @click="logoutSubmit"
-          v-ripple>
-          <q-item-section avatar>
-            <q-icon name="logout"/>
-          </q-item-section>
-          <q-item-section>
-            {{ $t('navigation.logout') }}
-          </q-item-section>
-        </q-item>
-        <!--END LOGOUT-->
-        <!--START LOGIN-->
-        <q-item
-          v-else
-          clickable
-          @click="showLogin"
-          v-ripple>
-          <q-item-section avatar>
-            <q-icon name="login"/>
-          </q-item-section>
-          <q-item-section>
-            {{ $t('navigation.login') }}
-          </q-item-section>
-        </q-item>
-        <!--END LOGIN-->
-
-        <q-separator spaced/>
-
 
         <q-item-label header>{{ $t('navigation.interface') }}:</q-item-label>
         <!--START LANGUAGE SELECT-->

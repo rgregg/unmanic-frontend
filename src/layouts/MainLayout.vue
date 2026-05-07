@@ -124,14 +124,9 @@
       <router-view/>
     </q-page-container>
 
-    <q-footer
-      class="footer-background text-white gt-sm">
-      <q-toolbar>
-        <q-toolbar-title>
-          <FooterData/>
-        </q-toolbar-title>
-      </q-toolbar>
-    </q-footer>
+    <!-- Local fork: persistent footer with copyright + version removed.
+         Version is available via /unmanic/api/v2/version/read and the
+         settings page; copyright lives in the LICENSE file in the repo. -->
 
   </q-layout>
 </template>
@@ -139,7 +134,7 @@
 <script>
 import { onMounted, onUnmounted, ref } from 'vue';
 import DrawerMainNav from "components/drawers/DrawerMainNav";
-import FooterData from "components/FooterData";
+// Local fork: FooterData removed — see footer block above.
 import DrawerSettingsNav from "components/drawers/DrawerSettingsNav";
 import { useQuasar } from "quasar";
 import DrawerDataPanelsNav from "components/drawers/DrawerDataPanelsNav";
@@ -154,7 +149,6 @@ export default {
     DrawerMainNav,
     DrawerNotifications,
     DrawerSettingsNav,
-    FooterData,
     ThemeSwitch,
     SharedLinkDropdown
   },

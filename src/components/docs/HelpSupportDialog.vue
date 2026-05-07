@@ -386,14 +386,16 @@ export default {
       this.$emit('hide');
     },
     openExternalURL: function (url) {
+      if (!url) return  // Local fork: getFundingPortalUrl returns null
       openURL(url)
     },
-    getFundingPortalUrl(openFaq = false) {
-      const params = new URLSearchParams({ project: 'Unmanic' });
-      if (openFaq) {
-        params.set('open_faq', 'true');
-      }
-      return `https://api.unmanic.app/support-auth-api/portal?${params.toString()}`;
+    getFundingPortalUrl() {
+      // Local fork: the upstream funding portal at
+      // api.unmanic.app/support-auth-api/portal is supporter-tier only.
+      // The funding-proposals card list will be empty in this fork
+      // (the backend stub returns no proposals), so there is nothing
+      // to link to. Return null so the click handlers no-op.
+      return null;
     },
     fetchSettings: function () {
       // Fetch current settings
